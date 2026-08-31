@@ -1,96 +1,107 @@
 /**
- * ArtTouch Jordan (arttouchjo) — Commission Form & Timber Selector Module
+ * ArtTouch Jordan — Commission Form & Timber Swatch Module (Strict TypeScript)
  */
-
-(function () {
-  'use strict';
-
-  const form = document.getElementById('commission-form');
-  const swatches = document.querySelectorAll('.swatch-option');
-  const selectedWoodInput = document.getElementById('selected-timber-input');
-  const toast = document.getElementById('toast-notification');
-  const toastMessage = document.getElementById('toast-message');
-
-  // Swatch Selection Handling
-  swatches.forEach((swatch) => {
-    swatch.addEventListener('click', () => {
-      swatches.forEach((s) => s.classList.remove('is-selected'));
-      swatch.classList.add('is-selected');
-
-      const woodType = swatch.getAttribute('data-wood');
-      if (selectedWoodInput) {
-        selectedWoodInput.value = woodType;
-      }
-    });
-
-    // Keyboard support for swatch buttons
-    swatch.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        swatch.click();
-      }
-    });
-  });
-
-  // Form Submission Handler
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('client-name')?.value.trim();
-      const email = document.getElementById('client-email')?.value.trim();
-      const projectType = document.getElementById('project-type')?.value;
-      const timber = selectedWoodInput?.value || 'American Black Walnut';
-      const notes = document.getElementById('project-notes')?.value.trim();
-
-      if (!name || !email || !projectType) {
-        showToast('Please fill in all required fields.', 'warning');
-        return;
-      }
-
-      // Simulate successful submission
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `
-          <svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
-            <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
-          </svg>
-          Submitting Commission...
-        `;
-      }
-
-      setTimeout(() => {
-        showToast(`Thank you, ${name}. Your commission inquiry for ${timber} has been received. Our master artisan will contact you within 24 hours.`, 'success');
-        form.reset();
-        swatches.forEach((s, idx) => {
-          if (idx === 0) s.classList.add('is-selected');
-          else s.classList.remove('is-selected');
-        });
-        if (selectedWoodInput) selectedWoodInput.value = 'American Black Walnut';
-
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }
-      }, 1200);
-    });
-  }
-
-  function showToast(message, type = 'success') {
-    if (!toast) return;
-
-    if (toastMessage) {
-      toastMessage.textContent = message;
+export class CommissionFormManager {
+    constructor() {
+        this.form = document.getElementById('commission-form');
+        this.swatches = document.querySelectorAll('.swatch-option');
+        this.selectedWoodInput = document.getElementById('selected-timber-input');
+        this.toast = document.getElementById('toast-notification');
+        this.toastMessage = document.getElementById('toast-message');
+        this.bindEvents();
     }
-
-    toast.classList.add('is-visible');
-
-    setTimeout(() => {
-      toast.classList.remove('is-visible');
-    }, 6000);
-  }
-
-})();
+    bindEvents() {
+        this.swatches.forEach((swatch) => {
+            swatch.addEventListener('click', () => {
+                this.selectSwatch(swatch);
+            });
+            swatch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.selectSwatch(swatch);
+                }
+            });
+        });
+        if (this.form) {
+            this.form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                this.handleSubmit();
+            });
+        }
+    }
+    selectSwatch(selectedEl) {
+        this.swatches.forEach((s) => {
+            s.classList.remove('is-selected');
+            s.setAttribute('aria-checked', 'false');
+        });
+        selectedEl.classList.add('is-selected');
+        selectedEl.setAttribute('aria-checked', 'true');
+        const woodType = selectedEl.getAttribute('data-wood');
+        if (this.selectedWoodInput && woodType) {
+            this.selectedWoodInput.value = woodType;
+        }
+    }
+    handleSubmit() {
+        const nameInput = document.getElementById('client-name');
+        const emailInput = document.getElementById('client-email');
+        const projectTypeSelect = document.getElementById('project-type');
+        const name = nameInput?.value.trim() ?? '';
+        const email = emailInput?.value.trim() ?? '';
+        const projectType = projectTypeSelect?.value ?? '';
+        const timber = this.selectedWoodInput?.value ?? 'American Black Walnut';
+        if (!name || !email || !projectType) {
+            this.showToast('Please fill in all required fields.', 'warning');
+            return;
+        }
+        const submitBtn = this.form?.querySelector('button[type="submit"]');
+        const originalText = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+        <svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+        </svg>
+        Submitting Commission...
+      `;
+        }
+        setTimeout(() => {
+            this.showToast(`Thank you, ${name}. Your commission inquiry for ${timber} has been received. Our master artisan will contact you within 24 hours.`, 'success');
+            this.form?.reset();
+            this.swatches.forEach((s, idx) => {
+                if (idx === 0) {
+                    s.classList.add('is-selected');
+                    s.setAttribute('aria-checked', 'true');
+                }
+                else {
+                    s.classList.remove('is-selected');
+                    s.setAttribute('aria-checked', 'false');
+                }
+            });
+            if (this.selectedWoodInput) {
+                this.selectedWoodInput.value = 'American Black Walnut';
+            }
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        }, 1200);
+    }
+    showToast(message, _type = 'success') {
+        if (!this.toast)
+            return;
+        if (this.toastMessage) {
+            this.toastMessage.textContent = message;
+        }
+        this.toast.classList.add('is-visible');
+        setTimeout(() => {
+            this.toast?.classList.remove('is-visible');
+        }, 6000);
+    }
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new CommissionFormManager());
+}
+else {
+    new CommissionFormManager();
+}

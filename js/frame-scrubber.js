@@ -1,239 +1,212 @@
 /**
- * ArtTouch Jordan (arttouchjo) — Hero Canvas Scrubber Engine
- * Apple-style 240-frame hardware-accelerated scroll & touch sequence
+ * ArtTouch Jordan — Hero Canvas Frame Scrubber Engine
+ * Apple-style 240-frame hardware-accelerated scroll and touch sequence
  */
-
-(function () {
-  'use strict';
-
-  const TOTAL_FRAMES = 240;
-  const FRAME_PATH_PREFIX = 'assets/frames/frame_';
-  const FRAME_EXTENSION = '.jpg';
-
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d', { alpha: false });
-  const scrollTrack = document.querySelector('.hero-scroll-track');
-  const preloader = document.getElementById('hero-preloader');
-  const preloaderBar = document.getElementById('preloader-bar');
-  const preloaderText = document.getElementById('preloader-status-text');
-  const hudCurrentFrame = document.getElementById('hud-current-frame');
-  const hudProgressBar = document.getElementById('hud-progress-bar');
-  const btnFrameStart = document.getElementById('btn-frame-start');
-  const btnFrameEnd = document.getElementById('btn-frame-end');
-
-  // Preloaded image cache
-  const images = [];
-  let loadedCount = 0;
-  let isReady = false;
-
-  // Frame Interpolation State
-  let targetFrame = 1;
-  let currentFrame = 1;
-  let lastRenderedFrame = -1;
-  let isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /**
-   * Format integer index to 3-digit string (e.g. 1 -> "001", 42 -> "042")
-   */
-  function formatFrameIndex(index) {
-    return String(index).padStart(3, '0');
-  }
-
-  /**
-   * Preload all 240 frames with progressive UI progress
-   */
-  function preloadFrames() {
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new Image();
-      const frameIndexStr = formatFrameIndex(i);
-      img.src = `${FRAME_PATH_PREFIX}${frameIndexStr}${FRAME_EXTENSION}`;
-
-      img.onload = () => {
-        loadedCount++;
-        const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
-
-        if (preloaderBar) preloaderBar.style.width = `${percent}%`;
-        if (preloaderText) preloaderText.textContent = `CRAFTING SEQUENCE ${percent}% (${loadedCount}/${TOTAL_FRAMES})`;
-
-        // When initial critical batch is loaded, start rendering frame 1
-        if (loadedCount === 1) {
-          renderFrame(1);
+const CONFIG = {
+    totalFrames: 240,
+    framePathPrefix: 'assets/frames/frame_',
+    frameExtension: '.jpg',
+    lerpFactor: 0.18,
+};
+export class HeroFrameScrubber {
+    constructor() {
+        this.images = [];
+        this.loadedCount = 0;
+        this.isReady = false;
+        this.targetFrame = 1;
+        this.currentFrame = 1;
+        this.lastRenderedFrame = -1;
+        this.isReducedMotion = false;
+        this.isTouchingHero = false;
+        const canvasEl = document.getElementById('hero-canvas');
+        if (!canvasEl) {
+            throw new Error('Hero canvas element #hero-canvas not found in DOM.');
         }
-
-        if (loadedCount >= TOTAL_FRAMES) {
-          onAllFramesLoaded();
+        const context = canvasEl.getContext('2d', { alpha: false });
+        if (!context) {
+            throw new Error('Unable to acquire 2D rendering context for hero canvas.');
         }
-      };
-
-      img.onerror = () => {
-        loadedCount++;
-        if (loadedCount >= TOTAL_FRAMES) {
-          onAllFramesLoaded();
+        this.canvas = canvasEl;
+        this.ctx = context;
+        this.scrollTrack = document.querySelector('.hero-scroll-track');
+        this.preloader = document.getElementById('hero-preloader');
+        this.preloaderBar = document.getElementById('preloader-bar');
+        this.preloaderText = document.getElementById('preloader-status-text');
+        this.hudCurrentFrame = document.getElementById('hud-current-frame');
+        this.hudProgressBar = document.getElementById('hud-progress-bar');
+        this.btnFrameStart = document.getElementById('btn-frame-start');
+        this.btnFrameEnd = document.getElementById('btn-frame-end');
+        this.checkReducedMotion();
+        this.bindEvents();
+        this.resizeCanvas();
+        this.preloadFrames();
+        this.startAnimationLoop();
+    }
+    formatFrameIndex(index) {
+        return String(index).padStart(3, '0');
+    }
+    checkReducedMotion() {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        this.isReducedMotion = mediaQuery.matches;
+        mediaQuery.addEventListener('change', (e) => {
+            this.isReducedMotion = e.matches;
+            if (this.isReducedMotion) {
+                this.renderFrame(CONFIG.totalFrames);
+            }
+        });
+    }
+    preloadFrames() {
+        for (let i = 1; i <= CONFIG.totalFrames; i++) {
+            const img = new Image();
+            const frameIndexStr = this.formatFrameIndex(i);
+            img.src = `${CONFIG.framePathPrefix}${frameIndexStr}${CONFIG.frameExtension}`;
+            img.onload = () => {
+                this.loadedCount++;
+                this.updatePreloaderProgress();
+                if (this.loadedCount === 1) {
+                    this.renderFrame(1);
+                }
+                if (this.loadedCount >= CONFIG.totalFrames) {
+                    this.onAllFramesLoaded();
+                }
+            };
+            img.onerror = () => {
+                this.loadedCount++;
+                if (this.loadedCount >= CONFIG.totalFrames) {
+                    this.onAllFramesLoaded();
+                }
+            };
+            this.images[i] = img;
         }
-      };
-
-      images[i] = img;
     }
-  }
-
-  function onAllFramesLoaded() {
-    isReady = true;
-    if (preloader) {
-      preloader.classList.add('is-loaded');
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 700);
+    updatePreloaderProgress() {
+        const percent = Math.floor((this.loadedCount / CONFIG.totalFrames) * 100);
+        if (this.preloaderBar) {
+            this.preloaderBar.style.width = `${percent}%`;
+        }
+        if (this.preloaderText) {
+            this.preloaderText.textContent = `CRAFTING SEQUENCE ${percent}% (${this.loadedCount}/${CONFIG.totalFrames})`;
+        }
     }
-    renderFrame(Math.round(currentFrame));
-  }
-
-  /**
-   * Resize Canvas to match screen size with High DPI sharpness
-   */
-  function resizeCanvas() {
-    if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-
-    lastRenderedFrame = -1; // Force re-render
-    renderFrame(Math.round(currentFrame));
-  }
-
-  /**
-   * Render specific frame on Canvas with 'cover' aspect ratio containment
-   */
-  function renderFrame(frameIndex) {
-    if (!ctx || !canvas) return;
-    const img = images[frameIndex];
-    if (!img || !img.complete || img.naturalWidth === 0) return;
-
-    if (frameIndex === lastRenderedFrame) return;
-    lastRenderedFrame = frameIndex;
-
-    const canvasWidth = canvas.width;
-    const canvasHeight = canvas.height;
-    const imgWidth = img.naturalWidth;
-    const imgHeight = img.naturalHeight;
-
-    // Calculate aspect ratio cover
-    const scale = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
-    const renderWidth = imgWidth * scale;
-    const renderHeight = imgHeight * scale;
-    const renderX = (canvasWidth - renderWidth) / 2;
-    const renderY = (canvasHeight - renderHeight) / 2;
-
-    ctx.drawImage(img, renderX, renderY, renderWidth, renderHeight);
-
-    // Update HUD
-    if (hudCurrentFrame) {
-      hudCurrentFrame.textContent = formatFrameIndex(frameIndex);
+    onAllFramesLoaded() {
+        this.isReady = true;
+        if (this.preloader) {
+            this.preloader.classList.add('is-loaded');
+            setTimeout(() => {
+                if (this.preloader) {
+                    this.preloader.style.display = 'none';
+                }
+            }, 700);
+        }
+        this.renderFrame(Math.round(this.currentFrame));
     }
-    if (hudProgressBar) {
-      const progressPct = ((frameIndex - 1) / (TOTAL_FRAMES - 1)) * 100;
-      hudProgressBar.style.width = `${progressPct.toFixed(1)}%`;
+    resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = this.canvas.getBoundingClientRect();
+        this.canvas.width = rect.width * dpr;
+        this.canvas.height = rect.height * dpr;
+        this.lastRenderedFrame = -1;
+        this.renderFrame(Math.round(this.currentFrame));
     }
-  }
-
-  /**
-   * Calculate target frame from scroll position within .hero-scroll-track
-   */
-  function updateScrollProgress() {
-    if (!scrollTrack || isReducedMotion) return;
-
-    const trackRect = scrollTrack.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-    const scrollDistance = scrollTrack.offsetHeight - windowHeight;
-
-    if (scrollDistance <= 0) return;
-
-    // How far we have scrolled into the track (0 when top is at top of viewport, 1 when bottom hits bottom)
-    const scrolled = -trackRect.top;
-    const progress = Math.min(Math.max(scrolled / scrollDistance, 0), 1);
-
-    targetFrame = Math.min(Math.max(Math.floor(progress * (TOTAL_FRAMES - 1)) + 1, 1), TOTAL_FRAMES);
-  }
-
-  /**
-   * 60fps / 120fps Animation Loop with Linear Interpolation (lerp)
-   */
-  function animationLoop() {
-    if (!isReducedMotion) {
-      // Smooth lerp toward targetFrame
-      const delta = targetFrame - currentFrame;
-      if (Math.abs(delta) > 0.01) {
-        currentFrame += delta * 0.18;
-      } else {
-        currentFrame = targetFrame;
-      }
-
-      renderFrame(Math.round(currentFrame));
+    renderFrame(frameIndex) {
+        const img = this.images[frameIndex];
+        if (!img || !img.complete || img.naturalWidth === 0)
+            return;
+        if (frameIndex === this.lastRenderedFrame)
+            return;
+        this.lastRenderedFrame = frameIndex;
+        const canvasWidth = this.canvas.width;
+        const canvasHeight = this.canvas.height;
+        const imgWidth = img.naturalWidth;
+        const imgHeight = img.naturalHeight;
+        // Cover Aspect Ratio
+        const scale = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
+        const renderWidth = imgWidth * scale;
+        const renderHeight = imgHeight * scale;
+        const renderX = (canvasWidth - renderWidth) / 2;
+        const renderY = (canvasHeight - renderHeight) / 2;
+        this.ctx.drawImage(img, renderX, renderY, renderWidth, renderHeight);
+        // Update HUD Elements
+        if (this.hudCurrentFrame) {
+            this.hudCurrentFrame.textContent = this.formatFrameIndex(frameIndex);
+        }
+        if (this.hudProgressBar) {
+            const progressPct = ((frameIndex - 1) / (CONFIG.totalFrames - 1)) * 100;
+            this.hudProgressBar.style.width = `${progressPct.toFixed(1)}%`;
+        }
     }
-    requestAnimationFrame(animationLoop);
-  }
-
-  // --- Reduced Motion Controls ---
-  if (btnFrameStart) {
-    btnFrameStart.addEventListener('click', () => {
-      targetFrame = 1;
-      currentFrame = 1;
-      renderFrame(1);
-    });
-  }
-
-  if (btnFrameEnd) {
-    btnFrameEnd.addEventListener('click', () => {
-      targetFrame = TOTAL_FRAMES;
-      currentFrame = TOTAL_FRAMES;
-      renderFrame(TOTAL_FRAMES);
-    });
-  }
-
-  // Watch for reduced motion preference changes
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-    isReducedMotion = e.matches;
-    if (isReducedMotion) {
-      renderFrame(TOTAL_FRAMES);
+    updateScrollProgress() {
+        if (!this.scrollTrack || this.isReducedMotion)
+            return;
+        const trackRect = this.scrollTrack.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const scrollDistance = this.scrollTrack.offsetHeight - windowHeight;
+        if (scrollDistance <= 0)
+            return;
+        const scrolled = -trackRect.top;
+        const progress = Math.min(Math.max(scrolled / scrollDistance, 0), 1);
+        this.targetFrame = Math.min(Math.max(Math.floor(progress * (CONFIG.totalFrames - 1)) + 1, 1), CONFIG.totalFrames);
     }
-  });
-
-  // --- Mobile Touch / Swipe Gesture Handler ---
-  let touchStartY = 0;
-  let isTouchingHero = false;
-
-  window.addEventListener('touchstart', (e) => {
-    if (!scrollTrack) return;
-    const trackRect = scrollTrack.getBoundingClientRect();
-    if (trackRect.top <= 0 && trackRect.bottom >= window.innerHeight) {
-      touchStartY = e.touches[0].clientY;
-      isTouchingHero = true;
+    startAnimationLoop() {
+        const loop = () => {
+            if (!this.isReducedMotion && this.isReady) {
+                const delta = this.targetFrame - this.currentFrame;
+                if (Math.abs(delta) > 0.01) {
+                    this.currentFrame += delta * CONFIG.lerpFactor;
+                }
+                else {
+                    this.currentFrame = this.targetFrame;
+                }
+                this.renderFrame(Math.round(this.currentFrame));
+            }
+            requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
     }
-  }, { passive: true });
-
-  window.addEventListener('touchmove', () => {
-    if (isTouchingHero) {
-      updateScrollProgress();
+    bindEvents() {
+        window.addEventListener('scroll', () => this.updateScrollProgress(), { passive: true });
+        window.addEventListener('resize', () => {
+            this.resizeCanvas();
+            this.updateScrollProgress();
+        });
+        // Touch / Mobile Swiping
+        window.addEventListener('touchstart', () => {
+            if (!this.scrollTrack)
+                return;
+            const trackRect = this.scrollTrack.getBoundingClientRect();
+            if (trackRect.top <= 0 && trackRect.bottom >= window.innerHeight) {
+                this.isTouchingHero = true;
+            }
+        }, { passive: true });
+        window.addEventListener('touchmove', () => {
+            if (this.isTouchingHero) {
+                this.updateScrollProgress();
+            }
+        }, { passive: true });
+        window.addEventListener('touchend', () => {
+            this.isTouchingHero = false;
+        }, { passive: true });
+        // Reduced Motion Fallback UI buttons
+        if (this.btnFrameStart) {
+            this.btnFrameStart.addEventListener('click', () => {
+                this.targetFrame = 1;
+                this.currentFrame = 1;
+                this.renderFrame(1);
+            });
+        }
+        if (this.btnFrameEnd) {
+            this.btnFrameEnd.addEventListener('click', () => {
+                this.targetFrame = CONFIG.totalFrames;
+                this.currentFrame = CONFIG.totalFrames;
+                this.renderFrame(CONFIG.totalFrames);
+            });
+        }
     }
-  }, { passive: true });
-
-  window.addEventListener('touchend', () => {
-    isTouchingHero = false;
-  }, { passive: true });
-
-  // --- Event Listeners ---
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  window.addEventListener('resize', () => {
-    resizeCanvas();
-    updateScrollProgress();
-  });
-
-  // Initialize
-  resizeCanvas();
-  preloadFrames();
-  requestAnimationFrame(animationLoop);
-
-})();
+}
+// Auto-initialize when loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new HeroFrameScrubber());
+}
+else {
+    new HeroFrameScrubber();
+}

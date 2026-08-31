@@ -1,0 +1,18 @@
+{
+  "name": "arttouchjo",
+  "version": "1.0.0",
+  "description": "ArtTouch Jordan — Bespoke Woodworking & Fine Furniture Atelier with Apple-style Scroll Scrubbed Hero",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "extract-frames:jpg": "ffmpeg -i wood-plank-chair.mp4 -vf \"scale='min(1600,iw)':-1\" -q:v 2 assets/frames/frame_%03d.jpg",
+    "extract-frames:webp": "ffmpeg -i wood-plank-chair.mp4 -vf \"scale='min(1600,iw)':-1\" -c:v libwebp -quality 95 assets/frames/frame_%03d.webp",
+    "extract-frames:png": "ffmpeg -i wood-plank-chair.mp4 -vf \"scale='min(1600,iw)':-1\" assets/frames/frame_%03d.png",
+    "serve": "powershell.exe -ExecutionPolicy Bypass -File server.ps1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
