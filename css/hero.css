@@ -1,0 +1,365 @@
+/* ==========================================================================
+   ArtTouch Jordan (arttouchjo) — Hero Canvas Scrubber Styles
+   ========================================================================== */
+
+.hero-scroll-track {
+  position: relative;
+  height: 320vh; /* Deliberate scroll track length (approx 4-6 natural scroll increments) */
+  background-color: var(--color-bg-dark);
+}
+
+.hero-sticky-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-bg-dark);
+  z-index: var(--z-canvas);
+}
+
+/* --- Canvas Render Layer --- */
+.hero-canvas-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--color-bg-dark);
+}
+
+#hero-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Canvas Vignette & Lighting Blend */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(13, 11, 10, 0) 30%,
+    rgba(13, 11, 10, 0.4) 70%,
+    rgba(13, 11, 10, 0.85) 100%
+  );
+  z-index: 2;
+}
+
+/* --- Preloader Screen --- */
+.hero-preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: var(--color-bg-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.hero-preloader.is-loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-brand {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: var(--color-text-light-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-6);
+}
+
+.preloader-brand span {
+  color: var(--color-amber-gold);
+}
+
+.preloader-bar-track {
+  width: 240px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: var(--space-3);
+}
+
+.preloader-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-walnut-warm), var(--color-amber-gold));
+  transition: width 80ms ease-out;
+}
+
+.preloader-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-light-muted);
+  letter-spacing: 0.08em;
+}
+
+/* --- Hero Overlay Content --- */
+.hero-overlay-content {
+  position: relative;
+  z-index: var(--z-hero-overlay);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(6rem, 12vh, 8rem);
+  padding-bottom: clamp(2rem, 5vh, 4rem);
+  pointer-events: none;
+}
+
+/* Interactive elements inside overlay enable pointer events */
+.hero-overlay-content a,
+.hero-overlay-content button {
+  pointer-events: auto;
+}
+
+/* Top Headline Area - Positioned neatly without obscuring the wood transform in center */
+.hero-headline-block {
+  max-width: 620px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(200, 149, 83, 0.12);
+  border: 1px solid rgba(200, 149, 83, 0.25);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-amber-gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  backdrop-filter: blur(8px);
+}
+
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-amber-gold);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  color: var(--color-text-light-primary);
+  line-height: 1.05;
+  margin-bottom: var(--space-4);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hero-subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-text-light-secondary);
+  line-height: 1.6;
+  max-width: 520px;
+  margin-bottom: var(--space-6);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Bottom HUD & Scroll Indicators */
+.hero-bottom-hud {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--space-4);
+}
+
+/* Left: Scroll Prompt */
+.hero-scroll-prompt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-light-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator-mouse {
+  width: 20px;
+  height: 32px;
+  border: 1.5px solid rgba(245, 241, 235, 0.4);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.scroll-wheel-dot {
+  width: 3px;
+  height: 6px;
+  background-color: var(--color-amber-gold);
+  border-radius: 2px;
+  animation: scrollWheelPulse 2s infinite ease-in-out;
+}
+
+@keyframes scrollWheelPulse {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.2; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Right: Transformation Sequence HUD */
+.hero-frame-counter-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  background: rgba(22, 19, 17, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-amber-gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hud-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.hud-values {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-light-primary);
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.hud-current-frame {
+  color: var(--color-amber-gold);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.hud-progress-track {
+  width: 140px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.hud-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-walnut-warm), var(--color-amber-gold));
+  transition: width 50ms linear;
+}
+
+/* --- Reduced Motion Hero Fallback UI --- */
+.hero-reduced-motion-controls {
+  display: none;
+  margin-top: var(--space-4);
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-track {
+    height: auto !important;
+  }
+  .hero-sticky-container {
+    position: relative !important;
+    height: auto !important;
+    min-height: 85vh;
+  }
+  .hero-scroll-prompt {
+    display: none !important;
+  }
+  .hero-reduced-motion-controls {
+    display: flex;
+  }
+}
+
+/* --- Mobile Responsive Hero Adjustments --- */
+@media (max-width: 768px) {
+  .hero-scroll-track {
+    height: 280vh;
+  }
+
+  .hero-overlay-content {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-size: var(--text-4xl);
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-base);
+  }
+
+  .hero-bottom-hud {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .hero-frame-counter-hud {
+    align-self: stretch;
+    align-items: stretch;
+  }
+
+  .hud-progress-track {
+    width: 100%;
+  }
+}

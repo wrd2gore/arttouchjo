@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtTouch Jordan | Bespoke Handcrafted Woodworking & Fine Furniture</title>
+  <meta name="description" content="ArtTouch Jordan creates heirloom-grade custom furniture and architectural joinery from solid American Walnut, European White Oak, and Jordan Valley Olive Wood. Handcrafted in Amman.">
+  <meta name="keywords" content="custom woodworking, artisanal furniture, handcrafted dining table, bespoke walnut furniture, ArtTouch Jordan, luxury joinery, Amman Jordan">
+
+  <!-- OpenGraph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ArtTouch Jordan | Heirloom Woodworking & Fine Furniture">
+  <meta property="og:description" content="Where raw timber transforms into living form. Explore bespoke dining tables, sculptural seating, and handcrafted credenzas.">
+  <meta property="og:image" content="assets/images/dining_table.jpg">
+
+  <!-- Google Fonts: Serif (Playfair Display & Cormorant Garamond), Sans (Plus Jakarta Sans), Mono (JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- =========================================================================
+       Navigation Header
+       ========================================================================= -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <a href="#" class="brand-logo" aria-label="ArtTouch Jordan Home">
+        <svg class="brand-mark-svg" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <!-- Tree ring / Dovetail craft monogram -->
+          <circle cx="24" cy="24" r="22" stroke="var(--color-amber-gold)" stroke-width="2" fill="none"/>
+          <path d="M16 34 L24 14 L32 34 L27 34 L24 24 L21 34 Z" fill="var(--color-amber-gold)"/>
+          <circle cx="24" cy="24" r="6" stroke="var(--color-amber-gold)" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>
+        </svg>
+        <div>
+          <span>ArtTouch</span>
+          <span class="brand-subtext">ATELIER • JORDAN</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="main-nav-list">
+          <li><a href="#about" class="nav-link">Craft</a></li>
+          <li><a href="#portfolio" class="nav-link">Collection</a></li>
+          <li><a href="#process" class="nav-link">Process</a></li>
+          <li><a href="#testimonials" class="nav-link">Acclaim</a></li>
+          <li><a href="#contact" class="nav-link">Atelier</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">
+          Commission
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Navigation Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close Navigation Menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <ul class="mobile-nav-list">
+      <li><a href="#about" class="mobile-nav-link">The Craft</a></li>
+      <li><a href="#portfolio" class="mobile-nav-link">The Collection</a></li>
+      <li><a href="#process" class="mobile-nav-link">Our Process</a></li>
+      <li><a href="#testimonials" class="mobile-nav-link">Client Acclaim</a></li>
+      <li><a href="#contact" class="mobile-nav-link">Commission a Piece</a></li>
+    </ul>
+  </div>
+
+  <main id="main-content">
+
+    <!-- =========================================================================
+         Hero Section: Apple-Style Scroll-Scrubbed 240-Frame Canvas Sequence
+         ========================================================================= -->
+    <div class="hero-scroll-track" id="hero-track">
+      <div class="hero-sticky-container">
+
+        <!-- Progressive Loading State -->
+        <div class="hero-preloader" id="hero-preloader" role="progressbar" aria-label="Loading Frame Sequence">
+          <div class="preloader-brand">ArtTouch <span>Jordan</span></div>
+          <div class="preloader-bar-track">
+            <div class="preloader-bar-fill" id="preloader-bar"></div>
+          </div>
+          <div class="preloader-status" id="preloader-status-text">INITIALIZING TIMBER SEQUENCE 0%</div>
+        </div>
+
+        <!-- Hardware-Accelerated Canvas Rendering Layer -->
+        <div class="hero-canvas-wrapper">
+          <canvas id="hero-canvas" aria-label="Cinematic video sequence showing a raw timber slab transforming into a handcrafted sculptural chair"></canvas>
+          <div class="hero-vignette" aria-hidden="true"></div>
+        </div>
+
+        <!-- Editorial Hero Overlay Copy (Floating Non-Obstructively) -->
+        <div class="container hero-overlay-content">
+          <div class="hero-headline-block">
+            <span class="hero-tag">Handcrafted In Jordan</span>
+            <h1 class="hero-title">From Raw Timber <br><span class="serif-italic">to Living Form.</span></h1>
+            <p class="hero-subtitle">
+              Heirloom architectural furniture sculpted by master artisans. Sourced from sustainable American Walnut, European White Oak, and ancient Jordan Valley Olive Wood.
+            </p>
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn btn-primary">
+                View Our Work
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                Request a Quote
+              </a>
+            </div>
+
+            <!-- Fallback controls for Reduced-Motion Users -->
+            <div class="hero-reduced-motion-controls" id="reduced-motion-controls">
+              <button class="btn btn-secondary btn-sm" id="btn-frame-start">View Raw Timber</button>
+              <button class="btn btn-primary btn-sm" id="btn-frame-end">View Finished Chair</button>
+            </div>
+          </div>
+
+          <!-- Bottom HUD & Scroll Status -->
+          <div class="hero-bottom-hud">
+            <div class="hero-scroll-prompt" aria-hidden="true">
+              <div class="scroll-indicator-mouse">
+                <div class="scroll-wheel-dot"></div>
+              </div>
+              <span>Scroll to scrub transformation</span>
+            </div>
+
+            <div class="hero-frame-counter-hud" aria-live="polite">
+              <span class="hud-label">Handcraft Sequence</span>
+              <div class="hud-values">
+                FRAME <span class="hud-current-frame" id="hud-current-frame">001</span> / 240
+              </div>
+              <div class="hud-progress-track">
+                <div class="hud-progress-bar" id="hud-progress-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         About / Atelier Craft Section
+         ========================================================================= -->
+    <section class="section section-light" id="about">
+      <div class="container">
+        <div class="about-grid">
+          
+          <div class="about-content">
+            <div class="section-eyebrow">The Atelier Philosophy</div>
+            <h2 class="section-title">Rooted in Nature. <br><span class="serif-italic">Perfected by Hand.</span></h2>
+            <p>
+              At ArtTouch Jordan, we reject mass production in pursuit of enduring beauty. Every creation begins with patient timber selection—reading the natural grain orientation, stress lines, and figure of each individual hardwood slab.
+            </p>
+            <p>
+              We pair centuries-old Japanese and Scandinavian joinery techniques with Middle Eastern artisan soul. No visible fasteners, no synthetic veneers—only solid timber, hand-cut mortise-and-tenon joints, and organic natural oil finishes that breathe and age gracefully across generations.
+            </p>
+
+            <div class="about-stats-grid">
+              <div>
+                <span class="stat-number">25+</span>
+                <span class="stat-label">Years Master Craft</span>
+              </div>
+              <div>
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Solid Hardwoods</span>
+              </div>
+              <div>
+                <span class="stat-number">Heirloom</span>
+                <span class="stat-label">Lifetime Guarantee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media-stack">
+            <img src="assets/images/craft_workshop.jpg" alt="Master artisan woodworker hand-shaping walnut timber at a traditional workbench" class="about-main-image" loading="lazy">
+            <div class="about-accent-card">
+              <p class="about-accent-quote">
+                "Wood is alive. Our responsibility as artisans is to listen to the grain before the blade touches the surface."
+              </p>
+              <span class="about-accent-author">— Tariq Al-Husseini, Master Artisan</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Portfolio / Bespoke Collection Section
+         ========================================================================= -->
+    <section class="section section-surface" id="portfolio">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <div class="section-eyebrow">The Bespoke Collection</div>
+          <h2 class="section-title">Heirloom Pieces <span class="serif-italic">Crafted to Order</span></h2>
+          <p class="section-subtitle">
+            Explore our signature designs. Each piece is individually tailored to your space, dimensions, and preferred hardwood species.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs-container" role="tablist" aria-label="Portfolio Categories">
+          <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All Works</button>
+          <button class="filter-tab" data-filter="dining" role="tab" aria-selected="false">Dining Tables</button>
+          <button class="filter-tab" data-filter="seating" role="tab" aria-selected="false">Lounge & Seating</button>
+          <button class="filter-tab" data-filter="storage" role="tab" aria-selected="false">Credenzas & Storage</button>
+          <button class="filter-tab" data-filter="joinery" role="tab" aria-selected="false">Architectural Joinery</button>
+        </div>
+
+        <!-- Portfolio Cards Grid -->
+        <div class="portfolio-grid">
+          
+          <!-- Piece 1: Dining Table -->
+          <article class="portfolio-card" data-category="dining" data-piece-id="piece-1">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">American Walnut</span>
+                <span class="badge badge-gold">Signature</span>
+              </div>
+              <img src="assets/images/dining_table.jpg" alt="Monolith Solid Black Walnut Dining Table with floating trestle joinery" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Dining Tables</span>
+              <h3 class="portfolio-title">Monolith Walnut Dining Table</h3>
+              <p class="portfolio-desc">
+                Book-matched solid American Black Walnut slab with sculpted floating trestle base and hand-planed chamfer edges.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Dimensions</span>
+                  <span class="portfolio-spec-value">280 × 105 × 76 cm</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Joinery</span>
+                  <span class="portfolio-spec-value">Through-Tenon</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for Monolith Walnut Dining Table">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece 2: Lounge Chair -->
+          <article class="portfolio-card" data-category="seating" data-piece-id="piece-2">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">Walnut & Bouclé</span>
+              </div>
+              <img src="assets/images/lounge_chair.jpg" alt="The Sella Sculptural Hardwood Lounge Chair with cream bouclé upholstery" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Lounge & Seating</span>
+              <h3 class="portfolio-title">The Sella Sculptural Chair</h3>
+              <p class="portfolio-desc">
+                Fluid contoured armrests flowing into structural rear legs, paired with organic Belgian cream wool bouclé.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Dimensions</span>
+                  <span class="portfolio-spec-value">82 × 88 × 78 cm</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Finish</span>
+                  <span class="portfolio-spec-value">Natural Hardwax</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for The Sella Sculptural Chair">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece 3: Credenza -->
+          <article class="portfolio-card" data-category="storage" data-piece-id="piece-3">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">Fluted Walnut</span>
+              </div>
+              <img src="assets/images/credenza.jpg" alt="Aura Fluted Tambour Credenza Sideboard with solid brass handles" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Storage & Credenzas</span>
+              <h3 class="portfolio-title">Aura Fluted Credenza</h3>
+              <p class="portfolio-desc">
+                Monolithic sideboard with hand-finished solid walnut vertical fluting and custom brushed solid brass pulls.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Dimensions</span>
+                  <span class="portfolio-spec-value">210 × 48 × 75 cm</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Hardware</span>
+                  <span class="portfolio-spec-value">Solid Brushed Brass</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for Aura Fluted Credenza">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece 4: Coffee Table -->
+          <article class="portfolio-card" data-category="dining" data-piece-id="piece-4">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">Olive Wood & Walnut</span>
+              </div>
+              <img src="assets/images/coffee_table.jpg" alt="Terra Sculpted Low Coffee Table with soft rounded organic edge" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Living & Tables</span>
+              <h3 class="portfolio-title">Terra Sculpted Low Table</h3>
+              <p class="portfolio-desc">
+                Organic bullnose edge contour highlighting the dramatic swirling grain of century-old Jordan Valley olive wood.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Dimensions</span>
+                  <span class="portfolio-spec-value">140 × 75 × 38 cm</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Leg Joinery</span>
+                  <span class="portfolio-spec-value">Wedged Round Tenons</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for Terra Sculpted Low Table">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece 5: Joinery Cabinet -->
+          <article class="portfolio-card" data-category="joinery" data-piece-id="piece-5">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">Dovetail Joinery</span>
+              </div>
+              <img src="assets/images/wood_joinery.jpg" alt="Exposed hand-cut London dovetails in American Black Walnut" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Architectural Joinery</span>
+              <h3 class="portfolio-title">Artisan Dovetail Cabinet</h3>
+              <p class="portfolio-desc">
+                Exquisite display case with hand-cut exposed London dovetails and book-matched floating door panels.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Dimensions</span>
+                  <span class="portfolio-spec-value">90 × 35 × 120 cm</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Details</span>
+                  <span class="portfolio-spec-value">Exposed Hand Dovetails</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for Artisan Dovetail Cabinet">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+          <!-- Piece 6: Architectural Studio -->
+          <article class="portfolio-card" data-category="joinery" data-piece-id="piece-6">
+            <div class="portfolio-image-wrapper">
+              <div class="portfolio-overlay-badges">
+                <span class="badge badge-wood">White Oak & Ash</span>
+              </div>
+              <img src="assets/images/timber_swatches.jpg" alt="Curated timber swatches of American Walnut, European White Oak, and Jordan Olive Wood" class="portfolio-image" loading="lazy">
+            </div>
+            <div class="portfolio-body">
+              <span class="portfolio-category">Architectural Joinery</span>
+              <h3 class="portfolio-title">Custom Interior Fit-Outs</h3>
+              <p class="portfolio-desc">
+                Complete architectural millwork, bespoke boardroom tables, wall paneling, and private library cabinetry.
+              </p>
+              <div class="portfolio-specs-list">
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Scope</span>
+                  <span class="portfolio-spec-value">Bespoke Millimeter CAD</span>
+                </div>
+                <div class="portfolio-spec-item">
+                  <span class="portfolio-spec-label">Delivery</span>
+                  <span class="portfolio-spec-value">White-Glove On-Site</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary-dark btn-sm btn-view-details" aria-label="View specifications for Custom Interior Fit-Outs">
+                View Specifications
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Process / How We Work Section
+         ========================================================================= -->
+    <section class="section section-dark" id="process">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <div class="section-eyebrow">The Method</div>
+          <h2 class="section-title">From Concept <span class="serif-italic">to Heirloom Reality</span></h2>
+          <p class="section-subtitle">
+            Every bespoke commission is a collaborative dialogue between client, architect, and master woodworker.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          
+          <!-- Step 1 -->
+          <div class="process-step-card">
+            <div class="process-step-header">
+              <span class="process-step-number">01</span>
+              <svg class="process-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h20"></path>
+                <path d="M20 12v8H4v-8"></path>
+                <path d="m4 4 16 0"></path>
+                <path d="M12 4v8"></path>
+              </svg>
+            </div>
+            <h3 class="process-step-title">Vision & 3D Modeling</h3>
+            <p class="process-step-desc">
+              We translate your interior vision, spatial requirements, and functional needs into millimeter-precise 3D renders and joinery blueprints.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step-card">
+            <div class="process-step-header">
+              <span class="process-step-number">02</span>
+              <svg class="process-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20"></path>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 class="process-step-title">Timber & Grain Curation</h3>
+            <p class="process-step-desc">
+              You receive curated photos of live-edge slabs and kiln-dried heartwood planks. We match grain figure to accentuate structural curves.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step-card">
+            <div class="process-step-header">
+              <span class="process-step-number">03</span>
+              <svg class="process-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3 class="process-step-title">Artisan Handcraft</h3>
+            <p class="process-step-desc">
+              Cut, planed, and joined using mortise-and-tenon craftsmanship. Finished with five hand-rubbed coats of zero-VOC organic natural oils.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step-card">
+            <div class="process-step-header">
+              <span class="process-step-number">04</span>
+              <svg class="process-step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <h3 class="process-step-title">White-Glove Delivery</h3>
+            <p class="process-step-desc">
+              Direct delivery and in-home assembly by our workshop team across Jordan and GCC, complete with an artisan care kit and lifetime certificate.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Testimonials / Client Acclaim Section
+         ========================================================================= -->
+    <section class="section section-light" id="testimonials">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <div class="section-eyebrow">Client Acclaim</div>
+          <h2 class="section-title">Praised by Architects, <br><span class="serif-italic">Cherished in Homes</span></h2>
+        </div>
+
+        <div class="testimonials-grid">
+          
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="testimonial-text">
+              "ArtTouch built a 3.2-meter walnut dining table for our villa in Abdoun. The grain matching is phenomenal—it feels less like a piece of furniture and more like a museum sculpture."
+            </p>
+            <div class="testimonial-author-meta">
+              <div class="author-avatar-initial">LM</div>
+              <div>
+                <div class="author-name">Lina Majali</div>
+                <div class="author-role">Principal Interior Architect, Amman</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="testimonial-text">
+              "The tactile quality of their joinery is rare today. The credenza with fluted doors and solid brass pulls is easily the centerpiece of our home in Dubai."
+            </p>
+            <div class="testimonial-author-meta">
+              <div class="author-avatar-initial">KA</div>
+              <div>
+                <div class="author-name">Khaled Al-Qaisi</div>
+                <div class="author-role">Private Collector, UAE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <p class="testimonial-text">
+              "Working with their artisans on custom olive wood coffee tables was effortless. Their transparency from timber selection to final hand-buffed finish is world-class."
+            </p>
+            <div class="testimonial-author-meta">
+              <div class="author-avatar-initial">SR</div>
+              <div>
+                <div class="author-name">Sarah Rahman</div>
+                <div class="author-role">Design Director, Studio Forma</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         Commission Request / Contact Section
+         ========================================================================= -->
+    <section class="section section-surface" id="contact">
+      <div class="container">
+        
+        <div class="section-header">
+          <div class="section-eyebrow">Start A Dialogue</div>
+          <h2 class="section-title">Commission <span class="serif-italic">Your Bespoke Piece</span></h2>
+          <p class="section-subtitle">
+            Tell us about your space, timber preferences, and design vision. We will prepare custom 3D sketches, timber options, and a tailored quote.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Left: Atelier Contact Info -->
+          <div class="atelier-info-card">
+            <h3 style="font-size: var(--text-2xl); margin-bottom: var(--space-4); color: var(--color-text-light-primary);">The Atelier</h3>
+            <p style="color: var(--color-text-light-secondary); margin-bottom: var(--space-8);">
+              We welcome clients and interior architects to visit our workshop in Amman to view raw timber slabs, timber finishes, and ongoing builds in person.
+            </p>
+
+            <div class="atelier-contact-item">
+              <svg class="atelier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <div class="atelier-item-title">Location</div>
+                <div class="atelier-item-value">Artisan Crafts Quarter, King Abdullah II St, Amman, Jordan</div>
+              </div>
+            </div>
+
+            <div class="atelier-contact-item">
+              <svg class="atelier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div>
+                <div class="atelier-item-title">Direct Workshop Line</div>
+                <div class="atelier-item-value">+962 6 550 4892</div>
+              </div>
+            </div>
+
+            <div class="atelier-contact-item">
+              <svg class="atelier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <div>
+                <div class="atelier-item-title">Commission Inquiries</div>
+                <div class="atelier-item-value">commissions@arttouchjo.com</div>
+              </div>
+            </div>
+
+            <div class="atelier-contact-item" style="margin-bottom: 0;">
+              <svg class="atelier-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <div class="atelier-item-title">Hours (By Appointment)</div>
+                <div class="atelier-item-value">Sunday – Thursday: 9:00 AM – 6:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Quote Request Form -->
+          <div class="contact-form-wrapper">
+            <form id="commission-form" aria-label="Commission Quote Request Form">
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                <div class="form-group">
+                  <label for="client-name" class="form-label">Full Name *</label>
+                  <input type="text" id="client-name" class="form-input" placeholder="e.g. Maya Haddad" required>
+                </div>
+                <div class="form-group">
+                  <label for="client-email" class="form-label">Email Address *</label>
+                  <input type="email" id="client-email" class="form-input" placeholder="maya@example.com" required>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                <div class="form-group">
+                  <label for="client-phone" class="form-label">Phone / WhatsApp</label>
+                  <input type="tel" id="client-phone" class="form-input" placeholder="+962 7 9000 0000">
+                </div>
+                <div class="form-group">
+                  <label for="project-type" class="form-label">Project Type *</label>
+                  <select id="project-type" class="form-select" required>
+                    <option value="" disabled selected>Select project category...</option>
+                    <option value="dining-table">Custom Dining Table</option>
+                    <option value="lounge-chair">Sculptural Seating / Lounge</option>
+                    <option value="credenza">Credenza / Cabinetry</option>
+                    <option value="coffee-table">Coffee / Console Table</option>
+                    <option value="architectural-joinery">Full Architectural Fit-Out</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Interactive Timber Swatch Picker -->
+              <div class="form-group">
+                <label class="form-label">Preferred Hardwood Species</label>
+                <input type="hidden" id="selected-timber-input" value="American Black Walnut">
+                <div class="swatch-picker" role="radiogroup" aria-label="Select Timber Species">
+                  
+                  <div class="swatch-option is-selected" data-wood="American Black Walnut" role="radio" aria-checked="true" tabindex="0">
+                    <div class="swatch-color-pill" style="background-color: #482e1d;"></div>
+                    <span class="swatch-title">American Walnut</span>
+                  </div>
+
+                  <div class="swatch-option" data-wood="European White Oak" role="radio" aria-checked="false" tabindex="0">
+                    <div class="swatch-color-pill" style="background-color: #d1b894;"></div>
+                    <span class="swatch-title">European Oak</span>
+                  </div>
+
+                  <div class="swatch-option" data-wood="Jordan Valley Olive Wood" role="radio" aria-checked="false" tabindex="0">
+                    <div class="swatch-color-pill" style="background-color: #9c7b4f;"></div>
+                    <span class="swatch-title">Jordan Olive</span>
+                  </div>
+
+                  <div class="swatch-option" data-wood="Smoked Black Ash" role="radio" aria-checked="false" tabindex="0">
+                    <div class="swatch-color-pill" style="background-color: #272320;"></div>
+                    <span class="swatch-title">Smoked Ash</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="project-notes" class="form-label">Dimensions, Space & Design Notes</label>
+                <textarea id="project-notes" class="form-textarea" placeholder="Tell us about the desired dimensions, seating capacity, or aesthetic inspiration..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Submit Commission Request
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      
+      <div class="footer-top-grid">
+        <div>
+          <a href="#" class="brand-logo" style="margin-bottom: var(--space-4);" aria-label="ArtTouch Jordan">
+            <svg class="brand-mark-svg" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" stroke="var(--color-amber-gold)" stroke-width="2" fill="none"/>
+              <path d="M16 34 L24 14 L32 34 L27 34 L24 24 L21 34 Z" fill="var(--color-amber-gold)"/>
+            </svg>
+            <div>
+              <span>ArtTouch</span>
+              <span class="brand-subtext">ATELIER • JORDAN</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Bespoke custom woodworking atelier crafting heirloom dining tables, sculptural seating, and architectural joinery from solid sustainable hardwoods.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Collection</div>
+          <ul class="footer-links-list">
+            <li><a href="#portfolio" class="footer-link">Dining Tables</a></li>
+            <li><a href="#portfolio" class="footer-link">Sculptural Seating</a></li>
+            <li><a href="#portfolio" class="footer-link">Credenzas & Sideboards</a></li>
+            <li><a href="#portfolio" class="footer-link">Olive Wood Accents</a></li>
+            <li><a href="#portfolio" class="footer-link">Architectural Joinery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Atelier</div>
+          <ul class="footer-links-list">
+            <li><a href="#about" class="footer-link">Craft Philosophy</a></li>
+            <li><a href="#process" class="footer-link">How We Work</a></li>
+            <li><a href="#testimonials" class="footer-link">Client Acclaim</a></li>
+            <li><a href="#contact" class="footer-link">Book Consultation</a></li>
+            <li><a href="#contact" class="footer-link">Timber Curation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Sustainability Pledge</div>
+          <p style="font-size: var(--text-xs); color: var(--color-text-light-muted); line-height: 1.6; margin-bottom: var(--space-4);">
+            100% of our hardwoods are ethically sourced from FSC-certified sustainable forestry and reclaimed Jordan Valley olive orchards.
+          </p>
+          <div class="badge badge-gold">FSC Certified Hardwoods</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 ArtTouch Jordan (`arttouchjo`). All rights reserved. Handcrafted in Amman.</div>
+        <div>
+          <a href="#" id="back-to-top" class="footer-link" style="display: inline-flex; align-items: center; gap: 6px;">
+            Back to Top
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       Interactive Piece Detail Modal Dialog
+       ========================================================================= -->
+  <div class="modal-backdrop" id="piece-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Modal Dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="Handcrafted Furniture Detail View" class="modal-image">
+        </div>
+        <div class="modal-content-inner">
+          <span class="badge badge-wood" id="modal-category" style="margin-bottom: var(--space-2); align-self: flex-start;">Category</span>
+          <h3 id="modal-title" style="font-size: var(--text-2xl); margin-bottom: var(--space-3); color: var(--color-text-dark-primary);">Piece Name</h3>
+          <p id="modal-desc" style="font-size: var(--text-sm); line-height: 1.6; margin-bottom: var(--space-4); color: var(--color-text-dark-secondary);">Description</p>
+
+          <div style="background: var(--color-surface-light); padding: var(--space-4); border-radius: var(--radius-sm); margin-bottom: var(--space-4);">
+            <div style="font-size: var(--text-xs); margin-bottom: 4px;">
+              <strong style="color: var(--color-text-dark-primary);">Wood Species:</strong> <span id="modal-wood" style="color: var(--color-text-dark-secondary);"></span>
+            </div>
+            <div style="font-size: var(--text-xs); margin-bottom: 4px;">
+              <strong style="color: var(--color-text-dark-primary);">Finish:</strong> <span id="modal-finish" style="color: var(--color-text-dark-secondary);"></span>
+            </div>
+            <div style="font-size: var(--text-xs); margin-bottom: 4px;">
+              <strong style="color: var(--color-text-dark-primary);">Standard Dimensions:</strong> <span id="modal-dimensions" style="color: var(--color-text-dark-secondary);"></span>
+            </div>
+            <div style="font-size: var(--text-xs);">
+              <strong style="color: var(--color-text-dark-primary);">Handcraft Lead Time:</strong> <span id="modal-lead-time" style="color: var(--color-text-dark-secondary);"></span>
+            </div>
+          </div>
+
+          <div style="margin-bottom: var(--space-5);">
+            <h4 style="font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-dark-muted); margin-bottom: var(--space-2);">Craft Highlights</h4>
+            <ul id="modal-features-list"></ul>
+          </div>
+
+          <button class="btn btn-primary btn-sm" id="modal-commission-btn" style="width: 100%;">
+            Commission Similar Custom Piece
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Toast Notification Feedback
+       ========================================================================= -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-amber-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <div id="toast-message" style="font-size: var(--text-sm); font-weight: 500;">Your commission request has been received.</div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/frame-scrubber.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/quote-form.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
